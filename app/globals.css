@@ -1,0 +1,85 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --lienzo: #f4f3f0;
+  --tinta: #14181c;
+  --acero: #37536d;
+  --salvia: #8e9b7c;
+}
+
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  background: var(--lienzo);
+  color: var(--tinta);
+  overflow-x: hidden;
+}
+
+::selection {
+  background: var(--acero);
+  color: #fff;
+}
+
+.sangra {
+  position: relative;
+  left: 50%;
+  width: 100vw;
+  transform: translateX(-50%);
+}
+
+.celda {
+  background: #fff;
+  border-radius: 20px;
+  border: 1px solid rgba(20, 24, 28, 0.07);
+}
+
+.vidrio {
+  background: rgba(255, 255, 255, 0.62);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.55);
+}
+
+@media (max-width: 767px) {
+  .vidrio {
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    background: rgba(255, 255, 255, 0.85);
+  }
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@supports (animation-timeline: view()) {
+  @keyframes subeCelda {
+    from {
+      opacity: 0;
+      transform: translateY(34px) scale(0.985);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+  .auto-sube {
+    animation: subeCelda linear both;
+    animation-timeline: view();
+    animation-range: entry 4% cover 24%;
+  }
+}
