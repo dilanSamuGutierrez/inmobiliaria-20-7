@@ -25,7 +25,7 @@ export default function MapaBarrios() {
             <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[14px] bg-lienzo">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src="https://images.unsplash.com/photo-1523217582562-09d0def993a6?auto=format&fit=crop&w=1800&q=80"
+                src="/mapa.png"
                 alt="BRIEF: foto horizontal — vista aérea cenital de manzanas del ensanche valenciano con patios interiores y azoteas, dron a 120 m, luz de media mañana, tonos teja, ocre y verde de arbolado"
                 className="h-full w-full object-cover opacity-45 grayscale"
               />
